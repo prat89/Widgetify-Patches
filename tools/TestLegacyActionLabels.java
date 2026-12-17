@@ -28,6 +28,14 @@ public class TestLegacyActionLabels {
         check("Widget Manager (Preview)", "Widget Manager (Preview)");
         check("", "");
         check(null, null);
+        for (String value : new String[]{"Experimental", "EXPERIMENTAL", " experimental "}) {
+            if (!LegacyActionLabels.isExperimentalManagerSubtitle(value)) throw new AssertionError(value);
+            count++;
+        }
+        for (String value : new String[]{null, "", "Preview", "Experimental mode", "(Experimental)", "Widget Manager"}) {
+            if (LegacyActionLabels.isExperimentalManagerSubtitle(value)) throw new AssertionError(value);
+            count++;
+        }
         System.out.println("PASS legacy action labels: " + count + " cases, idempotence checked");
     }
 }
