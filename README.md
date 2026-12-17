@@ -1,25 +1,50 @@
+<p align="center"><img src="assets/readme-banner.svg" alt="Widgetify Patches" width="900"></p>
+
 # Widgetify Patches
 
-## A familiar app. A new look.
-### Back on Android 16+.
+Independent, open-source patches for the Android Widgetify app, compatible with [Morphe Manager](https://github.com/MorpheApp/morphe-manager).
 
-An unofficial collection of optional patches for the beloved Widgetify web widget app. The main goal is to restore widget pinning and refresh on Android 16 and newer, with a refreshed Midnight Aurora interface and other optional improvements.
+**A familiar app. A new look. Back on Android 16+.**
 
-> Version 1.0.0 passed GitHub Actions build and regression checks and maintainer device acceptance on Android 17 (API 37). Android 16+ compatibility is the project's goal; not every Android version, launcher or website has been tested.
+Restore web widget pinning and refresh on newer Android versions, with optional Midnight Aurora styling, ad removal and other improvements.
 
-## Why this project exists
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-a78bfa)](LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/prat89/Widgetify-Patches)](https://github.com/prat89/Widgetify-Patches/releases)
 
-Widgetify by BinarySmith is a much-loved app for turning selected parts of web pages into home-screen widgets. The last known original release, 1.9.28.10a, dates to June 2023. According to [AppBrain](https://www.appbrain.com/app/widgetify/com.binarysmith.webclipwidget.ad) and [Chrome-Stats](https://chrome-stats.com/d/com.binarysmith.webclipwidget.ad), it disappeared from Google Play in February 2025. Users upgrading to Android 16 have encountered compatibility problems.
+## Compatibility
 
-In August 2025, BinarySmith announced a planned successor, Web Crop Widget, in the [Widgetify Support listing](https://play.google.com/store/apps/details?id=com.binarysmith.widgetifySupport). As of 17 December 2026, we have not found a confirmed public release of the successor. An earlier attempt by this project's maintainer to contact the original developer went unanswered. The reasons for the original app's removal and the current status of its development remain unknown.
+| Component | Supported target |
+| --- | --- |
+| App | Widgetify (Android) |
+| Package | `com.binarysmith.webclipwidget.ad` |
+| App version | `1.9.28.10a` (2810) |
+| Patcher | 2.9.0; use a compatible, up-to-date Morphe Manager |
+| Android compatibility | Android 16+ targeted; maintainer acceptance on Android 17 (API 37) |
+| Enhanced widget appearance | Android 12+ |
 
-Widgetify Patches is an independent effort to keep the familiar original app usable, not an official successor. Full credit for the original app goes to BinarySmith.
+Other app builds, Android versions, launchers and websites are not universally verified. Leave compatibility checks enabled.
 
-## Original app
+## Installation
 
-The original Widgetify 1.9.28.10a is listed at [APKPure](https://apkpure.net/widgetify/com.binarysmith.webclipwidget.ad) (also [APKPure.com](https://apkpure.com/widgetify/com.binarysmith.webclipwidget.ad)). This is a third-party download source, not a distribution operated or verified by this project. Verify the file's provenance and version before patching. The [original Manual & FAQ](https://www.binarysmith.com/app/WebClipWidget/manual-en.html) remains available.
+<a href="https://morphe.software/add-source?github=prat89/Widgetify-Patches">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+</a>
 
-## Patches
+**Current status:** signed stable [v1.0.0](https://github.com/prat89/Widgetify-Patches/releases/tag/v1.0.0) is published. Local MPP validation and Android 17 device acceptance passed. Remote source import still requires device verification.
+
+1. Install [Morphe Manager](https://github.com/MorpheApp/morphe-manager/releases) from its official releases.
+2. Open **Sources → + → Remote** and add:
+
+   `https://github.com/prat89/Widgetify-Patches`
+
+3. Obtain the original Widgetify **1.9.28.10a** XAPK from a trusted source; see [Original app](#original-app).
+4. Select Widgetify, choose your patches, and enable **Clone package** for isolated side-by-side installation. Do not combine package-renaming patches.
+5. Patch and install. Back up existing sources; do not uninstall a working installation just to test the patches.
+6. Verify pinning, resize, manual and scheduled refresh.
+
+Alternatively, download the MPP from [Releases](https://github.com/prat89/Widgetify-Patches/releases) and import as a local source. Local sources require manual updates.
+
+## Highlights
 
 | 01 General | Description | Default |
 | --- | --- | --- |
@@ -35,7 +60,7 @@ The original Widgetify 1.9.28.10a is listed at [APKPure](https://apkpure.net/wid
 | Modern UI | Midnight Aurora styling, modern globe-and-scissors icon, refreshed dialogs and menus. | On |
 | Start screen cleanup | Cleaner startup hub with updated help and download links. | On |
 
-## Midnight Aurora — screenshots
+## Screenshots
 
 Screenshots from the patched Widgetify clone running on Android 17.
 
@@ -47,24 +72,37 @@ Screenshots from the patched Widgetify clone running on Android 17.
 | :---: | :---: |
 | <img src="docs/media/widget-menu.jpg" width="300" alt="Widget context menu"> | <img src="docs/media/global-menu.jpg" width="300" alt="Global menu"> |
 
-## Installation
+## Patches list
 
-1. Obtain the original Widgetify **1.9.28.10a** XAPK (version code 2810, package `com.binarysmith.webclipwidget.ad`), not a modified APK. A third-party listing is [APKPure](https://apkpure.com/widgetify/com.binarysmith.webclipwidget.ad); verify provenance before installing.
-2. Download `Widgetify-Patches-1.0.0.mpp` from [GitHub Releases](https://github.com/prat89/Widgetify-Patches/releases). Import the MPP as a local source in [Morphe Manager](https://github.com/MorpheApp/morphe-manager). Alternatively, build the source using the instructions below.
-3. Select the original input, choose the desired patches, build and install the result. For an isolated test, enable Clone package. A different package or signing certificate requires a separate installation; back up your existing sources first. Do not uninstall a working installation just to test the patches.
-4. Create a disposable test widget, then verify pinning, resize, manual and scheduled refresh. The optional Modern Android compatibility patch is distinct from the core Android 16+ fix.
+The [generated patch catalog](patches-list.json) describes the eight public patches. The [bundle manifest](patches-bundle.json) provides the release download and signing public key.
 
-## Support and limitations
+## Why this project exists
+
+Widgetify by BinarySmith is a much-loved app for turning selected parts of web pages into home-screen widgets. The last known original release, 1.9.28.10a, dates to June 2023. According to [AppBrain](https://www.appbrain.com/app/widgetify/com.binarysmith.webclipwidget.ad) and [Chrome-Stats](https://chrome-stats.com/d/com.binarysmith.webclipwidget.ad), it disappeared from Google Play in February 2025. Users upgrading to Android 16 have encountered compatibility problems.
+
+In August 2025, BinarySmith announced a planned successor, Web Crop Widget, in the [Widgetify Support listing](https://play.google.com/store/apps/details?id=com.binarysmith.widgetifySupport). As of 17 December 2026, we have not found a confirmed public release of the successor. An earlier attempt by this project's maintainer to contact the original developer went unanswered. The reasons for the original app's removal and the current status of its development remain unknown.
+
+Widgetify Patches is an independent effort to keep the familiar original app usable, not an official successor. Full credit for the original app goes to BinarySmith.
+
+## Original app
+
+The original Widgetify 1.9.28.10a is listed at [APKPure](https://apkpure.net/widgetify/com.binarysmith.webclipwidget.ad) (also [APKPure.com](https://apkpure.com/widgetify/com.binarysmith.webclipwidget.ad)). This is a third-party download source, not a distribution operated or verified by this project. Verify the file's provenance and version before patching. The [original Manual & FAQ](https://www.binarysmith.com/app/WebClipWidget/manual-en.html) remains available.
+
+## Important limitations
 
 Only the specified original version is targeted. Other versions, launchers, Android builds and websites may behave differently. Battery management and website changes can affect widget updates. Secure WebView does not guarantee complete security. Do not share logs or widget exports that contain private URLs, tokens, scripts, headers or credentials. This project distributes patches and their source, not original or patched APKs.
 
-## Build and verification
+## Reporting issues
+
+Use [GitHub Issues](https://github.com/prat89/Widgetify-Patches/issues). Include app version, Android version, launcher, Manager/patcher version, selected patches and steps to reproduce. Remove private URLs, credentials and other sensitive data from logs.
+
+## Build from source
 
 - `bash build.sh` (Linux/Termux) or `Build-WidgetifyPatches.ps1` (Windows).
 - `python3 tools/verify_public_scope.py` verifies the eight production declarations and six modules.
 - `for f in tools/test_*.sh; do bash "$f" || exit; done` runs the supplied JVM test doubles.
 - See [device acceptance checklist](docs/DEVICE-ACCEPTANCE.md) and [release preparation](docs/RELEASE-PREPARATION.md).
 
-## Credits and license
+## License and credits
 
 Original Widgetify by BinarySmith. Built with the Morphe patching ecosystem. Independent, unofficial project; no affiliation or endorsement is implied. The original patch code in this repository is licensed under [GPL-3.0-only](LICENSE). See [NOTICE](NOTICE) for upstream branding terms and credits. This license does not cover the original Widgetify APK, third-party services or their assets.
