@@ -46,14 +46,25 @@ jobs:
       - name: Inspect bundle and checksum
         run: |
           set -euo pipefail
-          mpp=patches/build/libs/Widgetify-Patches-0.1.0-rc.2.mpp
+          version=$(sed -n 's/^version=//p' gradle.properties)
+          mpp="patches/build/libs/Widgetify-Patches-$version.mpp"
           test -s "$mpp"
           unzip -t "$mpp"
           ls -la patches/build/libs
-          (cd patches/build/libs && sha256sum Widgetify-Patches-0.1.0-rc.2.mpp > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
+          python3 - "$mpp" <<'PY'
+          import base64, pathlib, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              parts = z.comment.decode('ascii').split()
+          expected = pathlib.Path('morphe-signing.pub').read_text().strip()
+          assert len(parts) == 3 and parts[0] == 'MorpheSig1', 'Missing embedded Morphe signature'
+          assert parts[1] == expected, 'Unexpected public key'
+          assert len(base64.b64decode(parts[2], validate=True)) == 64, 'Malformed signature'
+          print('PASS: embedded MorpheSig1 and expected public key (structural check)')
+          PY
+          (cd patches/build/libs && sha256sum "Widgetify-Patches-$version.mpp" > SHA256SUMS)
+      - uses: actions/upload-artifact@v6
         with:
-          name: Widgetify-Patches-RC2-validation
+          name: Widgetify-Patches-validation
           path: patches/build/libs/
           if-no-files-found: error
           retention-days: 14
