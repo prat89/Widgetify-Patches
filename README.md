@@ -65,6 +65,6 @@ Only the specified original version is targeted. Other versions, launchers, Andr
 - `for f in tools/test_*.sh; do bash "$f" || exit; done` runs the supplied JVM test doubles.
 - See [device acceptance checklist](docs/DEVICE-ACCEPTANCE.md) and [release preparation](docs/RELEASE-PREPARATION.md).
 
-## Credits and license status
+## Credits and license
 
-Original Widgetify by BinarySmith. Built with the Morphe patching ecosystem. Independent, unofficial project; no affiliation or endorsement is implied. GPL-3.0 is the proposed license, consistent with existing project metadata; owner approval and a final third-party/assets review are still required before publication. See [license review](docs/LICENSE-REVIEW.md).
+Original Widgetify by BinarySmith. Built with the Morphe patching ecosystem. Independent, unofficial project; no affiliation or endorsement is implied. The original patch code in this repository is licensed under [GPL-3.0-only](LICENSE). See [NOTICE](NOTICE) for upstream branding terms and credits. This license does not cover the original Widgetify APK, third-party services or their assets.
