@@ -5,7 +5,7 @@
 
 An unofficial collection of optional patches for the beloved Widgetify web widget app. The main goal is to restore widget pinning and refresh on Android 16 and newer, with a refreshed Midnight Aurora interface and other optional improvements.
 
-> Private validation build 1.0.0: RC2 compiled successfully on GitHub Actions and basic widget pinning, manual refresh and UI were demonstrated on Android 17. The final subtitle fix and scheduled-refresh behavior still require device acceptance. Compatibility is not guaranteed for every Android version or launcher.
+> Version 1.0.0 passed GitHub Actions build and regression checks and maintainer device acceptance on Android 17 (API 37). Android 16+ compatibility is the project's goal; not every Android version, launcher or website has been tested.
 
 ## Why this project exists
 
@@ -47,11 +47,11 @@ Screenshots from the patched Widgetify clone running on Android 17.
 | :---: | :---: |
 | <img src="docs/media/widget-menu.jpg" width="300" alt="Widget context menu"> | <img src="docs/media/global-menu.jpg" width="300" alt="Global menu"> |
 
-## Installation (local validation build)
+## Installation
 
 1. Obtain the original Widgetify **1.9.28.10a** XAPK (version code 2810, package `com.binarysmith.webclipwidget.ad`), not a modified APK. A third-party listing is [APKPure](https://apkpure.com/widgetify/com.binarysmith.webclipwidget.ad); verify provenance before installing.
-2. Build this source using APK Builder or the included build scripts (JDK 21, Gradle 9.9.4). Import the generated `Widgetify-Patches-1.0.0.mpp` as a local source in [Morphe Manager](https://github.com/MorpheApp/morphe-manager).
-3. Select the original input, choose the desired patches, build and install the result. For an isolated test, enable Clone package. A different package or signing certificate requires a separate installation; back up your existing sources first. Do not uninstall a working installation just to test the RC.
+2. Download `Widgetify-Patches-1.0.0.mpp` from [GitHub Releases](https://github.com/prat89/Widgetify-Patches/releases). Import the MPP as a local source in [Morphe Manager](https://github.com/MorpheApp/morphe-manager). Alternatively, build the source using the instructions below.
+3. Select the original input, choose the desired patches, build and install the result. For an isolated test, enable Clone package. A different package or signing certificate requires a separate installation; back up your existing sources first. Do not uninstall a working installation just to test the patches.
 4. Create a disposable test widget, then verify pinning, resize, manual and scheduled refresh. The optional Modern Android compatibility patch is distinct from the core Android 16+ fix.
 
 ## Support and limitations
