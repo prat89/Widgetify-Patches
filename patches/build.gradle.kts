@@ -35,3 +35,20 @@ tasks.named("buildAndroid") {
         logger.lifecycle("MPP: ${destination.absolutePath}")
     }
 }
+
+// Upstream Morphe metadata generator, isolated in the test source set so the
+// release utility and Gson are not included in the Android patch bundle.
+dependencies {
+    testImplementation("com.google.code.gson:gson:2.15.0")
+}
+tasks.register<JavaExec>("generatePatchesList") {
+    description = "Generate Morphe patch metadata from the actual signed MPP"
+    group = "publishing"
+    dependsOn("testClasses", "buildAndroid")
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("util.PatchListGeneratorKt")
+    workingDir(project.projectDir)
+    argumentProviders.add(CommandLineArgumentProvider {
+        listOf(mppDirectory.get().file("Widgetify-Patches-$mppVersion.mpp").asFile.absolutePath)
+    })
+}
