@@ -18,8 +18,8 @@ else
 fi
 java -version
 "$g" :patches:buildAndroid --stacktrace
-mpp="patches/build/libs/Widgetify-Patches-0.1.0-rc.2.mpp"
+mpp="patches/build/libs/Widgetify-Patches-1.0.0.mpp"
 [[ -s "$mpp" ]] || { echo 'No .mpp generated' >&2; exit 1; }
 if [[ -d /storage/emulated/0/Download && -w /storage/emulated/0/Download ]]; then out=/storage/emulated/0/Download; else out="$PWD/out"; mkdir -p "$out"; fi
-cp "$mpp" "$out/Widgetify-Patches-0.1.0-rc.2.mpp"
-printf 'MPP: %s\n' "$out/Widgetify-Patches-0.1.0-rc.2.mpp"
+cp "$mpp" "$out/Widgetify-Patches-1.0.0.mpp"
+printf 'MPP: %s\n' "$out/Widgetify-Patches-1.0.0.mpp"
