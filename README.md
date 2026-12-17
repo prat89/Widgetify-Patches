@@ -5,7 +5,7 @@
 
 An unofficial collection of optional patches for the beloved Widgetify web widget app. The main goal is to restore widget pinning and refresh on Android 16 and newer, with a refreshed Midnight Aurora interface and other optional improvements.
 
-> Release candidate 0.1.0-rc.2: source-level verification complete for this subset; independent Morphe build and device acceptance tests are pending. Compatibility is the goal of this release, not a guarantee for every Android version or launcher.
+> Private validation build 1.0.0: RC2 compiled successfully on GitHub Actions and basic widget pinning, manual refresh and UI were demonstrated on Android 17. The final subtitle fix and scheduled-refresh behavior still require device acceptance. Compatibility is not guaranteed for every Android version or launcher.
 
 ## Why this project exists
 
@@ -35,10 +35,10 @@ The original Widgetify 1.9.28.10a is listed at [APKPure](https://apkpure.net/wid
 | Modern UI | Midnight Aurora styling, modern globe-and-scissors icon, refreshed dialogs and menus. | On |
 | Start screen cleanup | Cleaner startup hub with updated help and download links. | On |
 
-## Installation (local RC)
+## Installation (local validation build)
 
 1. Obtain the original Widgetify **1.9.28.10a** XAPK (version code 2810, package `com.binarysmith.webclipwidget.ad`), not a modified APK. A third-party listing is [APKPure](https://apkpure.com/widgetify/com.binarysmith.webclipwidget.ad); verify provenance before installing.
-2. Build this source using APK Builder or the included build scripts (JDK 21, Gradle 9.9.4). Import the generated `Widgetify-Patches-0.1.0-rc.2.mpp` as a local source in [Morphe Manager](https://github.com/MorpheApp/morphe-manager).
+2. Build this source using APK Builder or the included build scripts (JDK 21, Gradle 9.9.4). Import the generated `Widgetify-Patches-1.0.0.mpp` as a local source in [Morphe Manager](https://github.com/MorpheApp/morphe-manager).
 3. Select the original input, choose the desired patches, build and install the result. For an isolated test, enable Clone package. A different package or signing certificate requires a separate installation; back up your existing sources first. Do not uninstall a working installation just to test the RC.
 4. Create a disposable test widget, then verify pinning, resize, manual and scheduled refresh. The optional Modern Android compatibility patch is distinct from the core Android 16+ fix.
 
