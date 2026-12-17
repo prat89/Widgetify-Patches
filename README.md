@@ -35,6 +35,18 @@ The original Widgetify 1.9.28.10a is listed at [APKPure](https://apkpure.net/wid
 | Modern UI | Midnight Aurora styling, modern globe-and-scissors icon, refreshed dialogs and menus. | On |
 | Start screen cleanup | Cleaner startup hub with updated help and download links. | On |
 
+## Midnight Aurora — screenshots
+
+Screenshots from the patched Widgetify clone running on Android 17.
+
+| Start screen | Default Settings |
+| :---: | :---: |
+| <img src="docs/media/start-screen.jpg" width="300" alt="Widgetify start screen"> | <img src="docs/media/default-settings.jpg" width="300" alt="Midnight Aurora default settings"> |
+
+| Widget menu | Global menu |
+| :---: | :---: |
+| <img src="docs/media/widget-menu.jpg" width="300" alt="Widget context menu"> | <img src="docs/media/global-menu.jpg" width="300" alt="Global menu"> |
+
 ## Installation (local validation build)
 
 1. Obtain the original Widgetify **1.9.28.10a** XAPK (version code 2810, package `com.binarysmith.webclipwidget.ad`), not a modified APK. A third-party listing is [APKPure](https://apkpure.com/widgetify/com.binarysmith.webclipwidget.ad); verify provenance before installing.
