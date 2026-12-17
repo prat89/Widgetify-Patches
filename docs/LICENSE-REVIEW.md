@@ -1,0 +1,3 @@
+# License and notices — owner approval required
+
+The previous metadata declares GPLv3. The proposed license text is included as GPL-3.0-PROPOSED.txt, not a finalized root LICENSE. Confirm the intended grant (GPL-3.0-only proposed), authorship and right to distribute all code and artwork. Audit dependency licenses and notices at the versions used. Morphe upstream projects may include additional Section 7 branding terms; consult the actual dependency/template NOTICE and LICENSE and retain required notices. See https://github.com/MorpheApp/morphe-patches-gradle-plugin/blob/main/LICENSE . This bundle uses the independent name Widgetify Patches. Credit BinarySmith and avoid implying official endorsement. Do not distribute the original or modified APK.
