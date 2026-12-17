@@ -14,3 +14,5 @@ local.properties
 .env
 *Diagnostics*.zip
 __pycache__/
+
+morphe-signing.key
