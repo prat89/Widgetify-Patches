@@ -9,6 +9,10 @@ public final class LegacyActionLabels {
         "^([ \t]*(?:Widget[ \t]+Manager|Share(?:[ \t]+this[ \t]+widget)?)(?:[ \t]*(?:\u2026|\\.\\.\\.))?)[ \t]*\\([ \t]*Experimental[ \t]*\\)[ \t]*$",
         Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private LegacyActionLabels() {}
+    /** The ManageActivity toolbar uses a separate subtitle, not an action label. */
+    public static boolean isExperimentalManagerSubtitle(CharSequence value) {
+        return value != null && "Experimental".equalsIgnoreCase(value.toString().trim());
+    }
     public static String clean(String value) {
         if (value == null) return null;
         Matcher match = LABEL.matcher(value);
