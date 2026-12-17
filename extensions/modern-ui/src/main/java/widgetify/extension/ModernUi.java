@@ -320,6 +320,14 @@ public final class ModernUi {
         try {
             Palette p=new Palette(a);
             if(manage){
+                View toolbar=a.findViewById(0x7f0a02f4);
+                if(toolbar!=null && toolbar.getClass().getName().equals("androidx.appcompat.widget.Toolbar")){
+                    try {
+                        Object subtitle=toolbar.getClass().getMethod("getSubtitle").invoke(toolbar);
+                        if(subtitle instanceof CharSequence && LegacyActionLabels.isExperimentalManagerSubtitle((CharSequence)subtitle))
+                            invokeTint(toolbar,"setSubtitle",CharSequence.class,null);
+                    } catch(ReflectiveOperationException | RuntimeException ignored) { }
+                }
                 for(int id:new int[]{0x7f0a02ab,0x7f0a031e}){
                     View header=a.findViewById(id);
                     if(header instanceof android.widget.CheckBox){
