@@ -20,8 +20,8 @@ if (-not (Test-Path $gradle)) {
 }
 & $gradle ':patches:buildAndroid' '--stacktrace'
 if ($LASTEXITCODE -ne 0) { throw "Gradle failed ($LASTEXITCODE)." }
-$mpp = Get-Item 'patches\build\libs\Widgetify-Patches-0.1.0-rc.2.mpp' -ErrorAction SilentlyContinue
+$mpp = Get-Item 'patches\build\libs\Widgetify-Patches-1.0.0.mpp' -ErrorAction SilentlyContinue
 if (-not $mpp) { throw 'No .mpp generated.' }
-$out = Join-Path $env:USERPROFILE 'Downloads\Widgetify-Patches-0.1.0-rc.2.mpp'
+$out = Join-Path $env:USERPROFILE 'Downloads\Widgetify-Patches-1.0.0.mpp'
 Copy-Item $mpp.FullName $out -Force
 Write-Host "MPP: $out"
