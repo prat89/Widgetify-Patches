@@ -1,24 +1,24 @@
-# Release preparation — not published
+# Release preparation
 
-Proposed repo: `prat89/Widgetify-Patches` (verify ownership, availability and casing). The RC source metadata uses this proposed URL. Keep the repository private or local until all acceptance gates pass and the owner approves publication. Never upload the full 17-patch development tree, original APK/XAPK, private screenshots, keys or diagnostics.
-
-## Build & release automation
-Use the current official template: https://github.com/MorpheApp/morphe-patches-template . Its release workflow uses semantic-release to produce the bundle manifest, patch list, changelog and signing assets. Do not manually fabricate those generated files. This RC is a standalone local-build tree; the upstream release workflow is not installed or run here.
-
-When creating the private repository from the template, retain its wrapper scripts, npm config and release workflow, and integrate the public source/config. Check the plugin version and JDK before running. Disable release triggers during staging (or use a non-release branch), and verify the public bundle locally first. Preserve the template's license/notice terms where applicable. The current local build renames the MPP to `Widgetify-Patches-${version}.mpp`; adjust the template's release asset glob, bundle download URL template and attestation subject path to this exact name, and verify signature naming as well. Run semantic-release dry-run before enabling a real release. Never manually publish an asset with an incorrect manifest URL. The semantic-release version is assigned by the official workflow; confirm it before approving the stable release (desired 1.0.0).
-
-## Signing
-On a trusted machine with Gradle installed, from the project root run `gradle generateSigningKey` (or the template's `./gradlew generateSigningKey`). Keep a dedicated key for Widgetify. Commit only `morphe-signing.pub` and put the contents of `morphe-signing.key` into the GitHub Actions secret `MORPHE_SIGNING_KEY`. Back up the private key securely outside the repository; do not send it in chat, do not add it to the ZIP. Verify the signature and actual manifest via Morphe before releasing. This is separate from the APK signing certificate on the user's phone.
+Repository: `prat89/Widgetify-Patches`. Distribute only the approved eight patches and six extension modules; never publish the full development tree, original APK/XAPK, private screenshots, keys or diagnostics.
 
 ## Release gates
-- [x] Public source inventory only 8 patches and 6 extension modules; direct references to removed RemoteViews trace code fixed.
-- [x] Five targeted JVM suites passed against the RC source.
-- [ ] Full Kotlin/Android build, actual MPP inspection, independent patch/install tests and device acceptance.
-- [ ] Owner approves licensing; review source and asset provenance, upstream notices, final public branding and repository metadata.
-- [ ] Add anonymized screenshots and social preview; confirm claims reflect actual tested Android versions.
-- [ ] Integrate upstream workflow, signing key, actual release manifest, signature and asset/checksum verification. No automatic public release until approved.
 
-Reference: https://github.com/MorpheApp/morphe-patches-template/blob/main/.releaserc and https://github.com/MorpheApp/morphe-patches-template/blob/main/.github/workflows/release.yml .
+- [x] Public source scope and five JVM regression suites passed.
+- [x] Signed MPP 1.0.0 compiled in GitHub Actions run 50136917178; embedded signature metadata and expected public key checked; MPP ZIP integrity and download SHA-256 verified.
+- [x] Maintainer accepted the validation MPP on Android 17, 17 December 2026. Other Android versions and launcher combinations not independently verified.
+- [x] GPL-3.0-only approved; root LICENSE and upstream NOTICE present.
+- [x] README screenshot gallery and social preview artwork prepared. External website captures omitted from the publication gallery.
+- [x] Semantic Release dry-run 50137988561 selected v1.0.0.
+- [ ] Make repository public and manually dispatch release.yml with publish=true.
+- [ ] Verify published MPP, checksum, generated patches-list.json, patches-bundle.json and Morphe source import; set GitHub Social Preview.
 
-## Private staging
-Run `bash tools/stage_private_repo.sh` from this extracted publication package using your authenticated GitHub CLI. The script checks the public scope and account, then creates a new private repository and pushes a single staging commit. It refuses to reuse an existing Git repository. It does not install workflows, generate a signing key, change visibility or publish releases. Integrate the upstream workflow after reviewing its current contents; the official template must remain the basis of automated releases.
+Release approval is recorded in [RELEASE-APPROVED.md](RELEASE-APPROVED.md).
+
+## Workflow
+
+The manual release workflow is based on the [Morphe template](https://github.com/MorpheApp/morphe-patches-template). It uses Semantic Release, the dedicated MORPHE_SIGNING_KEY secret and the committed public key. The default input is dry-run. Publishing requires a public repository, LICENSE, NOTICE and recorded acceptance. Do not dispatch another release or push to main during an active release run. Verify the generated manifest and download URLs before community promotion.
+
+## Signing
+
+Never commit the private signing key. Keep the encrypted backup separately. A Morphe bundle signing key is distinct from the APK installation certificate.
