@@ -80,11 +80,10 @@
         }
       }
     ],
-    "gradle-semantic-release-plugin",
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "./gradlew generatePatchesList && jq '.version=\"${nextRelease.version}\"' patches-list.json > patches-list.json.tmp && mv patches-list.json.tmp patches-list.json && test -s patches/build/libs/Widgetify-Patches-${nextRelease.version}.mpp && (cd patches/build/libs && sha256sum Widgetify-Patches-${nextRelease.version}.mpp > SHA256SUMS)"
+        "prepareCmd": "bash tools/prepare_release.sh \"${nextRelease.version}\""
       }
     ],
     [
